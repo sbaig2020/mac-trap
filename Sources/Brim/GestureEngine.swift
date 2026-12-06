@@ -2,7 +2,7 @@ import AppKit
 import Carbon.HIToolbox
 
 enum Zone: Equatable {
-    case brightness, volume, timeline, cornerLeft, cornerRight
+    case brightness, volume, timeline, cornerLeft, cornerRight, cornerBottomLeft, cornerBottomRight
 }
 
 /// Decides when a click on the trackpad is really an edge gesture, and drives it.
@@ -45,7 +45,11 @@ final class GestureEngine {
             if p.x < c, !config.corners.topLeft.isEmpty { return .cornerLeft }
             if p.x > 1 - c, !config.corners.topRight.isEmpty { return .cornerRight }
         }
-        // Bottom corners belong to the timeline strip.
+        // Bottom corners belong to the timeline strip unless they have actions configured.
+        if p.y < c {
+            if p.x < c, !config.corners.bottomLeft.isEmpty { return .cornerBottomLeft }
+            if p.x > 1 - c, !config.corners.bottomRight.isEmpty { return .cornerBottomRight }
+        }
         if p.y < b { return .timeline }
         if p.x < e { return config.swapSides ? .volume : .brightness }
         if p.x > 1 - e { return config.swapSides ? .brightness : .volume }
@@ -81,7 +85,7 @@ final class GestureEngine {
 
         isSwallowing = true
         switch z {
-        case .cornerLeft, .cornerRight:
+        case .cornerLeft, .cornerRight, .cornerBottomLeft, .cornerBottomRight:
             cornerDown = z
         case .brightness, .volume, .timeline:
             slide = Slide(zone: z, fingerID: t.id, anchor: t.current, onLeftSide: t.current.x < 0.5)
@@ -155,7 +159,7 @@ final class GestureEngine {
             for _ in 0..<abs(steps) { SystemKeys.press(steps > 0 ? .brightnessUp : .brightnessDown, fine: fine) }
         case .timeline:
             HUD.shared.show(scrubLabel(total))
-        case .cornerLeft, .cornerRight:
+        case .cornerLeft, .cornerRight, .cornerBottomLeft, .cornerBottomRight:
             break
         }
     }
@@ -186,7 +190,12 @@ final class GestureEngine {
     // MARK: - Corners
 
     private func actions(for corner: Zone) -> [String: ActionSpec] {
-        corner == .cornerLeft ? config.corners.topLeft : config.corners.topRight
+        switch corner {
+        case .cornerLeft: config.corners.topLeft
+        case .cornerRight: config.corners.topRight
+        case .cornerBottomLeft: config.corners.bottomLeft
+        default: config.corners.bottomRight
+        }
     }
 
     private func registerCornerClick(_ corner: Zone) {

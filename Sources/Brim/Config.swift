@@ -19,6 +19,9 @@ struct ActionSpec: Codable, Equatable {
 /// Click count ("1"..."4") → action, per top corner. An empty map leaves that corner a normal trackpad area.
 struct CornerMap: Codable {
     var topLeft: [String: ActionSpec] = ["1": ActionSpec(type: "mute")]
+    /// Empty by default: the bottom corners then stay part of the scrub strip.
+    var bottomLeft: [String: ActionSpec] = [:]
+    var bottomRight: [String: ActionSpec] = [:]
     var topRight: [String: ActionSpec] = [
         "1": ActionSpec(type: "keys", key: "5", modifiers: ["cmd", "shift"]),  // screenshot toolbar
         "2": ActionSpec(type: "keys", key: "up", modifiers: ["ctrl"]),         // Mission Control
@@ -78,6 +81,8 @@ extension CornerMap {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         topLeft = try c.decodeIfPresent([String: ActionSpec].self, forKey: .topLeft) ?? [:]
         topRight = try c.decodeIfPresent([String: ActionSpec].self, forKey: .topRight) ?? [:]
+        bottomLeft = try c.decodeIfPresent([String: ActionSpec].self, forKey: .bottomLeft) ?? [:]
+        bottomRight = try c.decodeIfPresent([String: ActionSpec].self, forKey: .bottomRight) ?? [:]
     }
 }
 
