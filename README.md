@@ -8,6 +8,8 @@ Fork of [joelgjojo/brim](https://github.com/joelgjojo/brim) (MIT). Mac only; the
 
 ## What it does
 
+![Trackpad zones](docs/zones.svg)
+
 | Zone | Gesture | Action |
 | --- | --- | --- |
 | Right edge | Click, slide up/down | System volume, with the native macOS HUD |
