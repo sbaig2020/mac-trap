@@ -19,6 +19,7 @@ Fork of [joelgjojo/brim](https://github.com/joelgjojo/brim) (MIT). Mac only; the
 | Top left | 2 clicks | Toggle keyboard backlight off, and back to its previous level |
 | Top right | 1 click | Mute |
 | Top right | 2 clicks | Toggle screen brightness off, and back to its previous level |
+| Bottom left | 1 click | Open the Downloads folder |
 | Bottom left | 2 clicks | Open Terminal (click again while it's in front to hide it) |
 | Bottom right | none by default | Configurable |
 
@@ -88,6 +89,7 @@ Menu bar icon → **Edit Settings…** opens `~/Library/Application Support/Brim
       "2": { "type": "brightnessOff" }
     },
     "bottomLeft": {
+      "1": { "type": "url", "value": "~/Downloads" },
       "2": { "type": "app", "value": "com.apple.Terminal" }
     }
   }
