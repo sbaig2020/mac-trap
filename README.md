@@ -15,7 +15,7 @@ Fork of [joelgjojo/brim](https://github.com/joelgjojo/brim) (MIT). Mac only; the
 | Right edge | Click, slide up/down | System volume, with the native macOS HUD |
 | Left edge | Click, slide up/down | Display brightness, with the native macOS HUD |
 | Bottom edge | Click, slide left/right, release | Seek the video or music in the front app |
-| Top left | 1 click | Paste (`⌘V`) |
+| Top left | 1 click | Select all (`⌘A`) |
 | Top left | 2 clicks | Toggle keyboard backlight off, and back to its previous level |
 | Top right | 1 click | Mute |
 | Top right | 2 clicks | Toggle screen brightness off, and back to its previous level |
@@ -81,7 +81,7 @@ Menu bar icon → **Edit Settings…** opens `~/Library/Application Support/Brim
   "haptics": true,
   "corners": {
     "topLeft": {
-      "1": { "type": "keys", "key": "v", "modifiers": ["cmd"] },
+      "1": { "type": "keys", "key": "a", "modifiers": ["cmd"] },
       "2": { "type": "keyboardBacklightOff" }
     },
     "topRight": {
