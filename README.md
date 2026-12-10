@@ -20,7 +20,7 @@ Fork of [joelgjojo/brim](https://github.com/joelgjojo/brim) (MIT). Mac only; the
 | Top right | 1 click | Mute |
 | Top right | 2 clicks | Toggle screen brightness off, and back to its previous level |
 | Bottom left | 1 click | Copy (`⌘C`) |
-| Bottom left | 2 clicks | Select all (`⌘A`) |
+| Bottom left | 2 clicks | Paste (`⌘V`) |
 | Bottom right | none by default | Configurable |
 
 A gesture needs one finger that lands in a strip **and** a physical click. Palms, typing, scrolling and multi-finger gestures are ignored. Hold Shift+Option while sliding for quarter steps.
@@ -90,7 +90,7 @@ Menu bar icon → **Edit Settings…** opens `~/Library/Application Support/Brim
     },
     "bottomLeft": {
       "1": { "type": "keys", "key": "c", "modifiers": ["cmd"] },
-      "2": { "type": "keys", "key": "a", "modifiers": ["cmd"] }
+      "2": { "type": "keys", "key": "v", "modifiers": ["cmd"] }
     }
   }
 }
