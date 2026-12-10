@@ -96,7 +96,7 @@ Menu bar icon → **Edit Settings…** opens `~/Library/Application Support/Brim
 }
 ```
 
-Sizes are fractions of the trackpad (0.10 = 10%). Missing keys fall back to defaults. A top corner with no actions stays a normal part of the trackpad. An unconfigured bottom corner stays part of the seek strip; a configured one stops seeking inside its square (`cornerSize`). Corners are `topLeft`, `topRight`, `bottomLeft` and `bottomRight`. A corner with several click counts waits about 0.3s after the first click to tell one click from two.
+Sizes are fractions of the trackpad (0.10 = 10%). Missing keys fall back to defaults. A top corner with no actions stays a normal part of the trackpad. An unconfigured bottom corner stays part of the seek strip; a configured one stops seeking inside its square (`cornerSize`). Corners are `topLeft`, `topRight`, `bottomLeft` and `bottomRight`. A corner with several click counts waits `clickWindow` seconds (default 0.22) after the first click to tell one click from two.
 
 ### Corner action types
 

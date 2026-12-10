@@ -208,7 +208,7 @@ final class GestureEngine {
         if cornerClicks >= maxCount {
             fireCorner() // nothing more to wait for
         } else {
-            cornerTimer = Timer.scheduledTimer(withTimeInterval: 0.32, repeats: false) { _ in
+            cornerTimer = Timer.scheduledTimer(withTimeInterval: config.clickWindow, repeats: false) { _ in
                 MainActor.assumeIsolated { GestureEngine.shared.fireCorner() }
             }
         }

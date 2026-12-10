@@ -36,6 +36,8 @@ struct BrimConfig: Codable {
     var bottomHeight: Double = 0.12
     /// Size of each top corner square.
     var cornerSize: Double = 0.15
+    /// Seconds to wait for a second corner click before firing the single-click action.
+    var clickWindow: Double = 0.22
     /// Finger travel (fraction of trackpad height) per volume/brightness step.
     var stepDistance: Double = 0.045
     /// Finger travel (fraction of trackpad width) per scrub step (one arrow key).
@@ -51,6 +53,7 @@ struct BrimConfig: Codable {
         edgeWidth = min(max(edgeWidth, 0.04), 0.3)
         bottomHeight = min(max(bottomHeight, 0.04), 0.3)
         cornerSize = min(max(cornerSize, 0.05), 0.4)
+        clickWindow = min(max(clickWindow, 0.12), 0.5)
         stepDistance = min(max(stepDistance, 0.01), 0.3)
         scrubStepDistance = min(max(scrubStepDistance, 0.01), 0.3)
     }
@@ -65,6 +68,7 @@ extension BrimConfig {
         edgeWidth = try c.decodeIfPresent(Double.self, forKey: .edgeWidth) ?? edgeWidth
         bottomHeight = try c.decodeIfPresent(Double.self, forKey: .bottomHeight) ?? bottomHeight
         cornerSize = try c.decodeIfPresent(Double.self, forKey: .cornerSize) ?? cornerSize
+        clickWindow = try c.decodeIfPresent(Double.self, forKey: .clickWindow) ?? clickWindow
         stepDistance = try c.decodeIfPresent(Double.self, forKey: .stepDistance) ?? stepDistance
         scrubStepDistance = try c.decodeIfPresent(Double.self, forKey: .scrubStepDistance) ?? scrubStepDistance
         scrubSecondsPerStep = try c.decodeIfPresent(Double.self, forKey: .scrubSecondsPerStep) ?? scrubSecondsPerStep
